@@ -1,0 +1,554 @@
+:root {
+  /* L'or reste pour le côté précieux / filon d'or dans la roche */
+  --gold: #c4a97d;
+  --gold-light: #e8c98a;
+  --gold-dark: #8b6b3d;
+
+  /* Nouvelles couleurs "Pierre / Ardoise" */
+  --stone-900: #131416; /* Fond très sombre, caverne */
+  --stone-800: #1a1c1e; /* Roche de base */
+  --stone-700: #26282b; /* Surface de la roche */
+  --stone-border: rgba(255, 255, 255, 0.06);
+
+  --bg: var(--stone-900);
+  --surface: rgba(38, 40, 43, 0.6);
+  --surface-hover: rgba(54, 57, 62, 0.9);
+  --border: var(--stone-border);
+  --border-gold: rgba(196, 169, 125, 0.4);
+
+  --text-primary: #e8e9eb; /* Gris pierre clair */
+  --text-secondary: #a3a7ad; /* Gris minéral */
+  --text-muted: #6b7077;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* La couleur de fond de secours */
+  background-color: var(--stone-900);
+
+  /* On superpose un filtre sombre ET ton image */
+  background-image:
+          linear-gradient(rgba(19, 20, 22, 0.8), rgba(19, 20, 22, 0.85)),
+          url('./assets/bg-pierre.jpg');
+
+  background-size: cover; /* L'image prend toute la place */
+  background-position: center; /* On centre l'image */
+  background-attachment: fixed; /* L'image reste fixe quand on scroll */
+
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.app-root {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Lueur d'or derrière la roche */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+          radial-gradient(ellipse at 15% 50%, rgba(196, 169, 125, 0.08) 0%, transparent 60%),
+          radial-gradient(ellipse at 85% 15%, rgba(100, 105, 110, 0.15) 0%, transparent 50%),
+          radial-gradient(ellipse at 50% 100%, rgba(196, 169, 125, 0.05) 0%, transparent 60%);
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HOME ── */
+.home {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  animation: fadeUp 0.7s ease both;
+}
+
+.logo svg {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1.5rem;
+  /* Ombre portée pour détacher le logo comme une vraie pierre */
+  filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.5));
+}
+
+.home-subtitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.home-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 10vw, 5.5rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 0.8rem;
+  /* Effet texte gravé dans la roche */
+  text-shadow:
+          2px 2px 4px rgba(0, 0, 0, 0.6),
+          -1px -1px 0px rgba(255, 255, 255, 0.05);
+}
+
+.home-tagline {
+  font-size: 1.1rem;
+  color: var(--gold);
+  font-style: italic;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.global-score {
+  display: inline-block;
+  background: linear-gradient(145deg, var(--stone-800), var(--stone-900));
+  border: 1px solid var(--border-gold);
+  border-radius: 8px; /* Plus carré, comme une plaque de pierre */
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.05), 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* ── CARTES / BOUTONS (Effet bloc de pierre taillé) ── */
+.wave-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.wave-card {
+  background: linear-gradient(145deg, var(--surface), var(--stone-800));
+  border: 1px solid var(--border);
+  border-top-color: rgba(255, 255, 255, 0.1); /* Reflet sur l'arête du haut */
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2), inset 1px 1px 0 rgba(255,255,255,0.02);
+}
+
+.wave-card:hover {
+  background: linear-gradient(145deg, var(--surface-hover), var(--stone-700));
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 1px 1px 0 rgba(255,255,255,0.05);
+}
+
+.wave-card:active { transform: translateY(0) scale(0.98); }
+
+.wave-card-full {
+  grid-column: 1 / -1;
+  background: linear-gradient(145deg, rgba(196, 169, 125, 0.1), rgba(38, 40, 43, 0.8));
+  border-color: rgba(196, 169, 125, 0.3);
+}
+
+.wave-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px; /* Angles plus bruts */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.wave-info h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.wave-info p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.wave-badge {
+  margin-left: auto;
+  background: rgba(196, 169, 125, 0.15);
+  border: 1px solid rgba(196, 169, 125, 0.3);
+  border-radius: 4px; /* Étiquette carrée/taillée */
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ── QUIZ ── */
+.quiz {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  animation: fadeUp 0.4s ease both;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  transition: color 0.2s;
+  padding: 4px 0;
+}
+
+.back-btn:hover { color: var(--text-primary); }
+
+.wave-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.score-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Faille dans la roche remplie d'or */
+.progress-bar {
+  height: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 2px;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.q-counter {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.question-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 2.5rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  background: linear-gradient(145deg, var(--surface), var(--stone-800));
+  border: 1px solid var(--border);
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-radius: 8px; /* Aspect plus bloc/pierre */
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.option-btn:not(:disabled):hover {
+  background: linear-gradient(145deg, var(--surface-hover), var(--stone-700));
+  border-color: var(--border-gold);
+  transform: translateX(4px); /* Translation plutôt que grossissement */
+}
+
+.option-btn:disabled { cursor: default; }
+
+.option-btn.correct {
+  background: linear-gradient(145deg, rgba(80, 180, 100, 0.2), rgba(38, 40, 43, 0.9)) !important;
+  border-color: rgba(80, 180, 100, 0.5) !important;
+  color: #a4f4c8 !important;
+}
+
+.option-btn.wrong {
+  background: linear-gradient(145deg, rgba(220, 80, 80, 0.2), rgba(38, 40, 43, 0.9)) !important;
+  border-color: rgba(220, 80, 80, 0.5) !important;
+  color: #fca5a5 !important;
+}
+
+.option-btn.dimmed { opacity: 0.4; filter: grayscale(100%); }
+
+.opt-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--stone-900);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4); /* Creusé dans la pierre */
+}
+
+/* ── RESULTATS ── */
+.result {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  animation: fadeUp 0.5s ease both;
+}
+
+.score-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  /* Cercle massif comme un sceau ou une médaille */
+  border: 4px solid var(--stone-800);
+  background: linear-gradient(145deg, var(--stone-800), var(--stone-900));
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 auto 1.5rem;
+  box-shadow:
+          0 10px 20px rgba(0,0,0,0.5),
+          inset 0 0 0 2px var(--border-gold);
+}
+
+.score-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* ── BOUTONS PRINCIPAUX ── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: #1a1008;
+  border: none;
+  border-radius: 8px; /* Taillé plutôt qu'arrondi */
+  padding: 16px 36px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  /* Aspect lingot / pierre précieuse */
+  box-shadow:
+          inset 1px 1px 1px rgba(255,255,255,0.4),
+          inset -1px -1px 2px rgba(0,0,0,0.2),
+          0 6px 15px rgba(0,0,0,0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow:
+          inset 1px 1px 1px rgba(255,255,255,0.4),
+          inset -1px -1px 2px rgba(0,0,0,0.2),
+          0 8px 20px rgba(196, 169, 125, 0.3);
+}
+
+.btn-primary:active { transform: translateY(1px); box-shadow: none; }
+
+.btn-secondary {
+  background: var(--stone-800);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 28px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+  background: var(--stone-700);
+}
+
+/* ── ANIM ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── AUTHENTIFICATION ── */
+.auth-section {
+  max-width: 400px;
+  margin: 10vh auto;
+  padding: 2.5rem;
+  background: linear-gradient(145deg, var(--surface), var(--stone-800));
+  border: 1px solid var(--border);
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4), inset 1px 1px 0 rgba(255,255,255,0.02);
+  animation: fadeUp 0.5s ease both;
+  text-align: center;
+}
+
+/* Les champs de texte creusés dans la roche */
+.stone-input {
+  width: 100%;
+  background: var(--stone-900);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.8); /* Effet creusé très prononcé */
+  transition: all 0.2s ease;
+}
+
+.stone-input::placeholder {
+  color: var(--text-muted);
+}
+
+.stone-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.8), 0 0 0 2px rgba(196, 169, 125, 0.2);
+}
+
+/* Le lien pour changer de mode (login/register) */
+.auth-link {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.auth-link:hover {
+  color: var(--gold);
+  text-decoration-color: var(--gold);
+}
+
+/* ── LEADERBOARD ── */
+.leaderboard-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  animation: fadeUp 0.5s ease both;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(145deg, var(--surface), var(--stone-800));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+.leaderboard-item:hover {
+  transform: translateX(4px);
+  border-color: var(--border-gold);
+}
+
+/* Les 3 premiers ont un style spécial ! */
+.rank-1 { border-color: var(--gold); background: linear-gradient(145deg, rgba(196, 169, 125, 0.15), var(--stone-800)); }
+.rank-2 { border-color: #c0c0c0; background: linear-gradient(145deg, rgba(192, 192, 192, 0.1), var(--stone-800)); }
+.rank-3 { border-color: #cd7f32; background: linear-gradient(145deg, rgba(205, 127, 50, 0.1), var(--stone-800)); }
+
+.rank-badge {
+  width: 36px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.player-name {
+  flex: 1;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: capitalize; /* Met la première lettre en majuscule */
+}
+
+.player-score {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.score-total {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,98 @@
+export const WAVES = [
+  {
+    id: 'roches',
+    name: 'Roches & Minéraux',
+    icon: '🪨',
+    color: '#8b6a3e',
+    questions: [
+      { q: "Quelle est la matière la plus dure dans l'échelle de Mohs ?", opts: ["Le talc", "Le diamant", "Le corindon", "La fluorite"], a: 1, expl: "Le diamant est au sommet de l'échelle de Mohs avec une dureté de 10. Rien ne peut le rayer sauf lui-même !" },
+      { q: "Comment appelle-t-on une roche formée par refroidissement du magma ?", opts: ["Roche sédimentaire", "Roche métamorphique", "Roche magmatique", "Roche détritique"], a: 2, expl: "Les roches magmatiques se forment par la solidification du magma, en surface (basalte) ou en profondeur (granite)." },
+      { q: "Le granit est principalement composé de…", opts: ["Calcite et aragonite", "Quartz, feldspath et mica", "Olivine et pyroxène", "Halite et gypse"], a: 1, expl: "Le granite est constitué en majorité de quartz, feldspath et mica. C'est l'une des roches les plus communes dans la croûte continentale." },
+      { q: "Le basalte est une roche…", opts: ["Sédimentaire d'origine organique", "Magmatique volcanique", "Métamorphique de haute pression", "Détritique fluviale"], a: 1, expl: "Le basalte est une roche volcanique qui se forme lors du refroidissement rapide de la lave en surface." },
+      { q: "Quel minéral compose principalement le sable des plages ?", opts: ["Feldspath", "Quartz", "Calcite", "Olivine"], a: 1, expl: "La majorité du sable de plage est composée de quartz (SiO₂), très résistant à l'érosion." },
+      { q: "La stalagmite se forme…", opts: ["Sur le sol des grottes", "Au plafond des grottes", "Dans les rivières souterraines", "Sur les parois latérales"], a: 0, expl: "Les stalagmites montent du sol (stalagMIte = Mine). Les stalactites descendent du plafond." },
+      { q: "Quel est le plus grand cristal naturel jamais trouvé ?", opts: ["Un cristal de gypse de 11 mètres", "Un diamant de 100 carats", "Un rubis de 50 cm", "Un cristal de quartz de 5 mètres"], a: 0, expl: "Dans la grotte de Naica (Mexique), des cristaux de gypse géants atteignent jusqu'à 11 mètres de long !" },
+      { q: "La pierre ponce est si légère car elle…", opts: ["Contient du calcium pur", "Est pleine de bulles de gaz piégées", "Est faite de sable compressé", "Contient des fibres fossiles"], a: 1, expl: "La pierre ponce est une roche volcanique vitreuse remplie de bulles de gaz. Elle peut flotter sur l'eau !" },
+      { q: "Quel processus transforme une roche en roche métamorphique ?", opts: ["L'érosion par le vent", "La chaleur et la pression en profondeur", "Le gel et le dégel", "La dissolution par l'eau"], a: 1, expl: "Les roches métamorphiques (marbre, ardoise, gneiss) se forment sous de fortes pressions et températures sans fondre." },
+      { q: "Quelle roche est utilisée pour faire la craie scolaire ?", opts: ["Le grès", "Le marbre", "Le gypse ou calcaire fin", "L'ardoise"], a: 2, expl: "La craie scolaire traditionnelle est faite de gypse (sulfate de calcium) ou de calcaire très fin." },
+    ],
+  },
+  {
+    id: 'precieuses',
+    name: 'Pierres précieuses',
+    icon: '💎',
+    color: '#3a6fa0',
+    questions: [
+      { q: "Quelle est la pierre précieuse la plus rare et la plus chère ?", opts: ["Le rubis", "L'émeraude", "Le diamant rouge", "Le saphir bleu"], a: 2, expl: "Le diamant rouge est la plus rare — il en existe moins de 30 au monde. Un seul peut valoir des millions !" },
+      { q: "De quelle couleur est un saphir classique ?", opts: ["Rouge", "Bleu", "Vert", "Violet"], a: 1, expl: "Le saphir est traditionnellement bleu (corindon coloré par du fer et du titane)." },
+      { q: "L'émeraude est une variété de quel minéral ?", opts: ["Corindon", "Béryl", "Spinelle", "Tourmaline"], a: 1, expl: "L'émeraude est une variété de béryl colorée par du chrome. Le béryl inclut aussi l'aigue-marine et la morganite." },
+      { q: "Où sont extraits la majorité des diamants dans le monde ?", opts: ["Brésil et Inde", "Russie, Botswana et Canada", "France et Espagne", "Australie et Japon"], a: 1, expl: "Russie, Botswana et Canada sont les trois plus grands producteurs. Le Botswana représente ~20% de la production mondiale." },
+      { q: "La perle naturelle est produite par…", opts: ["Un corail", "Une huître ou une moule", "Un oursin", "Un crabe"], a: 1, expl: "Les perles naturelles sont créées par des mollusques bivalves en réponse à un grain de sable ou un parasite." },
+      { q: "Quel carat définit un or pur à 100% ?", opts: ["18 carats", "21 carats", "24 carats", "14 carats"], a: 2, expl: "L'or pur est à 24 carats. L'or 18 carats contient 75% d'or pur, allié à d'autres métaux pour le durcir." },
+      { q: "Le rubis et le saphir sont deux variétés du même minéral. Lequel ?", opts: ["Quartz", "Spinelle", "Corindon", "Calcédoine"], a: 2, expl: "Rubis et saphir sont tous les deux du corindon (Al₂O₃) coloré par des impuretés différentes." },
+      { q: "Que signifie 'carat' pour les pierres précieuses ?", opts: ["La pureté de la pierre", "L'unité de masse (0,2 g)", "La brillance optique", "L'origine géographique"], a: 1, expl: "Pour les pierres précieuses, 1 carat = 0,2 gramme. Pour l'or, le carat mesure la pureté — deux usages différents !" },
+      { q: "Quelle pierre est associée au mois de naissance de mars ?", opts: ["L'aigue-marine", "Le rubis", "L'améthyste", "Le grenat"], a: 0, expl: "L'aigue-marine (bleu-vert) est la pierre de naissance de mars. Son nom vient du latin 'eau de mer'." },
+      { q: "Le diamant Hope est célèbre pour sa couleur atypique. Laquelle ?", opts: ["Jaune", "Rouge", "Bleu", "Rose"], a: 2, expl: "Le diamant Hope est d'un bleu intense, pesant 45,52 carats. Conservé au Smithsonian à Washington DC." },
+    ],
+  },
+  {
+    id: 'culture',
+    name: 'Pierre dans la culture',
+    icon: '🏛️',
+    color: '#7a4f3a',
+    questions: [
+      { q: "Dans la Bible, qui reçoit le surnom 'Pierre' (Céphas) ?", opts: ["Jean", "Simon Bar-Jona", "André", "Jacques"], a: 1, expl: "Jésus renomme Simon Bar-Jona en Pierre (Céphas en araméen), signifiant 'rocher'. Il devient le premier des apôtres." },
+      { q: "Quel monument est entièrement taillé dans la roche à Pétra ?", opts: ["Le Trésor (Al-Khazneh)", "Le Colisée", "La Cité interdite", "Angkor Vat"], a: 0, expl: "Le Trésor de Pétra (Jordanie) est sculpté dans la falaise de grès rose. C'est une des 7 nouvelles merveilles du monde." },
+      { q: "Qui a lancé une pierre contre Goliath selon la Bible ?", opts: ["Saül", "Samson", "David", "Moïse"], a: 2, expl: "David tua le géant Goliath d'une pierre lancée avec sa fronde." },
+      { q: "Pierre et le Loup est une œuvre musicale de…", opts: ["Beethoven", "Tchaïkovski", "Prokofiev", "Dvořák"], a: 2, expl: "Serge Prokofiev composa 'Pierre et le Loup' en 1936, un conte musical pour enfants." },
+      { q: "Les Rolling Stones tirent leur nom d'une chanson de…", opts: ["Chuck Berry", "Muddy Waters", "Elvis Presley", "Bo Diddley"], a: 1, expl: "Le nom vient de 'Rollin' Stone' de Muddy Waters (1950)." },
+      { q: "Que signifie 'Pétra' en latin/grec ?", opts: ["Terre", "Pierre / rocher", "Eau", "Lumière"], a: 1, expl: "Petra signifie roche ou pierre — étymologie du prénom Pierre, de 'pétrole' ou de 'pétrifier'." },
+      { q: "Dans Pokémon, quelle pierre fait évoluer Pikachu en Raichu ?", opts: ["Pierre Eau", "Pierre Foudre", "Pierre Feu", "Pierre Soleil"], a: 1, expl: "La Pierre Foudre fait évoluer Pikachu → Raichu. Elle peut aussi faire évoluer Évoli en Voltali." },
+      { q: "Quel est le prénom 'Pierre' en anglais ?", opts: ["Petter", "Pedro", "Peter", "Petro"], a: 2, expl: "Peter est la version anglaise. Pedro est espagnol/portugais, Piotr est russe, Pietro est italien." },
+      { q: "Quel jeu utilise le geste 'Pierre' ?", opts: ["Pierre-Feuille-Ciseaux", "Dominos", "Jeu de Go", "Échecs"], a: 0, expl: "Pierre-Feuille-Ciseaux (Shifumi) est un jeu d'arbitrage universel. La pierre bat les ciseaux." },
+      { q: "Où se trouve la Pierre de Rosette ?", opts: ["Au Louvre, Paris", "Au Caire, Égypte", "Au British Museum, Londres", "Au Vatican, Rome"], a: 2, expl: "La Pierre de Rosette est au British Museum depuis 1802. Elle permit à Champollion de déchiffrer les hiéroglyphes." },
+    ],
+  },
+  {
+    id: 'celebres',
+    name: 'Les célèbres Pierre',
+    icon: '👤',
+    color: '#3a6b4a',
+    questions: [
+      { q: "Pierre Curie est célèbre pour ses recherches sur…", opts: ["La radioactivité", "La gravitation", "L'électricité statique", "La pénicilline"], a: 0, expl: "Pierre et Marie Curie ont découvert la radioactivité et les éléments polonium et radium. Prix Nobel de Physique 1903." },
+      { q: "Pierre de Coubertin est le fondateur de…", opts: ["La Croix-Rouge", "Les Jeux Olympiques modernes", "La FIFA", "L'ONU"], a: 1, expl: "Pierre de Coubertin (1863-1937) est le rénovateur des JO modernes, fondés en 1896 à Athènes." },
+      { q: "Pierre Abélard est un célèbre…", opts: ["Peintre de la Renaissance", "Philosophe médiéval", "Roi de France", "Explorateur"], a: 1, expl: "Pierre Abélard (1079-1142) est un philosophe médiéval français, connu aussi pour son amour tragique avec Héloïse." },
+      { q: "Pierre Loti était officier de…", opts: ["L'armée de terre", "La Marine nationale", "L'armée de l'air", "La Légion étrangère"], a: 1, expl: "Julien Viaud, dit Pierre Loti (1850-1923), était officier de marine et romancier. 'Pêcheur d'Islande' est son chef-d'œuvre." },
+      { q: "Pierre Richard est connu pour son rôle de…", opts: ["Détective dur à cuire", "Grand distrait maladroit", "Aristocrate élégant", "Méchant cruel"], a: 1, expl: "Pierre Richard est l'archétype du grand distrait blond maladroit dans des comédies cultes." },
+      { q: "La fête des Saints Pierre et Paul est célébrée le…", opts: ["15 août", "29 juin", "1er novembre", "25 décembre"], a: 1, expl: "La fête des Saints Pierre et Paul est célébrée le 29 juin dans la tradition catholique." },
+      { q: "Pierre-Auguste Renoir appartient au mouvement…", opts: ["Cubisme", "Surréalisme", "Impressionnisme", "Baroque"], a: 2, expl: "Renoir (1841-1919) est l'un des maîtres de l'impressionnisme. 'Le Déjeuner des canotiers' est son tableau le plus célèbre." },
+      { q: "Peter Pan vit dans…", opts: ["Le pays des Nuages", "Le Pays Imaginaire (Neverland)", "L'île aux Trésors", "Le Monde des Fées"], a: 1, expl: "Peter Pan, le garçon qui ne voulait pas grandir, vit à Neverland avec Tinker Bell et les Garçons Perdus." },
+      { q: "Saint Pierre est représenté avec…", opts: ["Une épée", "Des clés", "Un livre ouvert", "Une croix dorée"], a: 1, expl: "Saint Pierre tient les clés du Paradis, en référence à Matthieu 16:19 : 'Je te donnerai les clés du Royaume des Cieux'." },
+      { q: "Pierre Mendès France fut Premier ministre en…", opts: ["1944-1945", "1954-1955", "1962-1963", "1974-1975"], a: 1, expl: "Pierre Mendès France fut Premier ministre du 18 juin 1954 au 5 février 1955, connu pour avoir mis fin à la guerre d'Indochine." },
+    ],
+  },
+  {
+    id: 'pote',
+    name: 'Ton pote Pierre 🎂',
+    icon: '🎂',
+    color: '#7a3a6b',
+    questions: [
+      // ============================================================
+      // ⭐ REMPLIS CES QUESTIONS AVEC CE QUE TU SAIS SUR PIERRE !
+      // Structure :
+      // { q: "Question ?", opts: ["A", "B", "C", "D"], a: INDEX, expl: "Explication." }
+      // a: 0 = A, 1 = B, 2 = C, 3 = D
+      // ============================================================
+      { q: "Quel est le plat préféré de Pierre ?", opts: ["Les pâtes", "Le burger", "La raclette", "Les sushis"], a: 0, expl: "À toi de remplir la vraie réponse ici !" },
+      { q: "Question 2 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+      { q: "Question 3 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+      { q: "Question 4 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+      { q: "Question 5 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+      { q: "Question 6 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+      { q: "Question 7 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+      { q: "Question 8 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+      { q: "Question 9 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+      { q: "Question 10 — à personnaliser", opts: ["Réponse A", "Réponse B", "Réponse C", "Réponse D"], a: 0, expl: "Explication ici." },
+    ],
+  },
+]
